@@ -1,0 +1,17 @@
+# Lanac karte prostornih planova (skripte/karta_pp) — treba samo onome tko gradi kartu za grad.
+# Provjereno na Pythonu 3.14: numpy 2.5, scipy 1.18, shapely 2.1, pyproj 3.7, pyogrio 0.13, geopandas 1.1, pypdf 6.16, pillow 12.3.
+#
+#   .venv\Scripts\python -m pip install --only-binary=:all: -r requirements-karta.txt
+#
+# --only-binary=:all: je obavezan: bez njega pip može krenuti graditi iz izvora (npr. fiona traži GDAL) i
+# poništiti cijelu instalaciju. Fiona NIJE potrebna — geopandas čita i piše preko pyogrio.
+
+numpy
+scipy
+shapely
+pyproj
+pyogrio
+geopandas
+pandas
+pypdf
+pillow

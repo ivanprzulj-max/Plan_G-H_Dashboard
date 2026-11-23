@@ -1,0 +1,8 @@
+# završeci redaka: git ih normalizira, pokretači za Windows ostaju CRLF
+* text=auto
+*.cmd text eol=crlf
+*.js text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.html text eol=lf

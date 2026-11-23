@@ -1,0 +1,11 @@
+# Motor i lokalna aplikacija — Windows + Microsoft Excel (desktop).
+# Provjereno na Pythonu 3.14, Excelu 16 (Microsoft 365), pywin32 312, openpyxl 3.1.
+#
+#   python -m venv .venv
+#   .venv\Scripts\python -m pip install -r requirements.txt
+
+# Excel COM (gradnja motora, testovi, aplikacija) i Windows Credential Manager (GIS prijava)
+pywin32
+
+# samo čitanje: usporedba listova prije/poslije gradnje (skripte/usporedi_listove.py)
+openpyxl

@@ -1,0 +1,19 @@
+{
+ "_uputa": "Obrazac. Kopirajte u mapu podataka grada kao karta_postavke.json. Odjeljak gis je neobavezan: bez njega karta radi s lokalnim slojevima (mapdata_lokalno.json). Lozinka se NIKAD ne upisuje ovdje — sprema je skripte/Pohrani_GIS_prijavu.cmd u Windows Credential Manager pod imenom iz polja vjerodajnica.",
+ "gis": {
+  "domacin": "https://POPUNI-adresa-gis-posluzitelja",
+  "vjerodajnica": "PGH/GIS/POPUNI-grad",
+  "obuhvat": [0, 0, 0, 0],
+  "sirina_px": 1000,
+  "prefiks_projekata": "",
+  "slojevi": {
+   "mreza": {"kljuc": "POPUNI-kljuc-sloja-toplinske-mreze", "iskljuci_iz_duljine": {"atribut": "smjer_voda", "vrijednost": "povrat"}},
+   "lokacije": {"uzorak": "lokacij"},
+   "trase": {"uzorak": "tras"},
+   "zone": {"uzorak": "zone"},
+   "zone_uvjetne": {"uzorak": "uvjet"},
+   "ogranicenja": {"uzorak": "ograni[cč]"},
+   "zasticena_priroda": {"kljucevi": ["POPUNI-kljuc-sloja"], "samo_obuhvat": true, "naziv": "Zaštićena priroda / Natura 2000"}
+  }
+ }
+}

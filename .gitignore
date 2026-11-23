@@ -1,0 +1,64 @@
+# PGH scenarijski dashboard — što nikad ne ide u git
+# U repozitoriju su samo kod, obrasci, upute i izmišljeni demo-primjer. Podaci gradova ostaju u mapi grada.
+
+# --- Master tablice i sve druge Office datoteke
+*.xlsx
+*.xlsm
+*.xls
+*.docx
+*.pptx
+~$*
+
+# --- podaci grada, ako se zabunom nađu u repozitoriju (mapa podataka grada živi izvan njega)
+params_lokalno.json
+engine_dump.json
+karta_postavke.json
+definicija_grada.py
+karta_grada.py
+ULAZI_MOTORA.md
+DNEVNIK_GRADA.md
+mapdata_lokalno.json
+karta/
+preslika/
+podaci/
+# iznimke: obrasci i izmišljeni demo-primjer
+!predlozak/definicija_grada.py
+!predlozak/karta_grada.py
+!predlozak/karta_postavke.json
+!predlozak/DNEVNIK_GRADA.md
+!demo/definicija_grada.py
+!demo/podaci/
+!demo/podaci/mapdata_lokalno.json
+
+# --- zapisnici, predmemorija, međurezultati
+app/zapisnik/
+*.log
+__pycache__/
+*.pyc
+
+# --- lokalno okruženje i postavke računala
+.venv/
+venv/
+Pokreni_lokalno*.cmd
+!predlozak/Pokreni_lokalno.cmd
+.claude/settings.local.json
+.claude/launch.json
+
+# --- prostorne podloge i međurezultati lanca karte
+*.pdf
+*.gpkg
+*.gml
+*.shp
+*.dbf
+*.shx
+*.prj
+*.pkl
+*.npy
+*.dwg
+*.dxf
+*.tif
+*.tiff
+*.jgw
+*.jpg
+*.jpeg
+*.png

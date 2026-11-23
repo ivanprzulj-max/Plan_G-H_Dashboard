@@ -1,0 +1,30 @@
+{
+ "napomena": "Shematska karta IZMIŠLJENOG grada (Demograd) — primjer oblika datoteke; ne prikazuje nijedno stvarno područje.",
+ "W": 1000,
+ "H": 700,
+ "scale_m_per_px": 10.0,
+ "net": "M430,330 L470,330 L470,300 L520,300 L520,270 M470,330 L470,380 L530,380 M430,330 L400,360 L400,400 M520,300 L560,300",
+ "net_km": 4.2,
+ "roads": "M60,90 L300,210 L500,340 L760,230 L960,120 M500,340 L520,520 L540,680 M150,620 L420,560 L700,540 L940,600 M300,210 L260,420 L150,620 M760,230 L800,420 L700,540",
+ "rivers": [
+  {"name": "Rijeka (izmišljena)", "w": 7, "d": "M0,470 C120,430 220,500 360,470 C470,445 560,500 680,480 C780,465 880,420 1000,440"}
+ ],
+ "zones": [
+  {"id": "Zona Centar", "tip": "progušćivanje", "ha": 252.0, "d": "M380,260 L560,260 L560,400 L380,400 Z"},
+  {"id": "Zona Istok", "tip": "širenje mreže", "ha": 208.0, "d": "M580,280 L740,280 L740,410 L580,410 Z"},
+  {"id": "Zona Jug", "tip": "širenje mreže", "ha": 150.0, "d": "M430,500 L580,500 L580,600 L430,600 Z"}
+ ],
+ "zones_s4": [],
+ "constr": [
+  {"id": "Zaštićeno područje (primjer)", "vrsta": "priroda", "opis": "Izmišljeno područje — primjer pojednostavljenog sloja ograničenja", "d": "M620,430 L780,420 L860,470 L760,520 L640,500 Z"}
+ ],
+ "routes": [
+  {"id": "C1", "km": 3.1, "d": "M820,460 L700,430 L600,400 L530,380"},
+  {"id": "C3", "km": 1.8, "d": "M300,200 L360,260 L430,330"}
+ ],
+ "pts": [
+  {"id": "C2 + S1", "naziv": "Toplana — kotao na biomasu i spremnik (izmišljena lokacija)", "x": 450, "y": 330, "oznaka": "C2+S1 · toplana"},
+  {"id": "C1", "naziv": "Pročistač otpadnih voda — dizalica topline (izmišljena lokacija)", "x": 820, "y": 460, "oznaka": "C1 · pročistač"},
+  {"id": "C3", "naziv": "Industrijska zona — otpadna toplina (izmišljena lokacija)", "x": 300, "y": 200, "oznaka": "C3 · industrija", "napomena": "dostupno samo uz potpisan ugovor"}
+ ]
+}

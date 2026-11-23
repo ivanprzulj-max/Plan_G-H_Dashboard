@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenarijski dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f2f3ef;--surface:#ffffff;--surface-2:#f7f8f4;--ink:#17201d;--ink-2:#4b5752;--ink-3:#7a847f;--line:#dfe3dc;--line-2:#c9cec6;--grid:#e6e8e2;
+  --accent:#1f6e87;--accent-soft:#e2eef2;--crit:#d03b3b;--crit-bg:#fbeaea;--crit-ink:#9a2424;--good:#0ca30c;--good-bg:#e7f5e7;--good-ink:#1c6b1c;--warn:#fab219;--warn-bg:#fff3d6;--warn-ink:#7a5200;
+  --map-bg:#f8f9f6;--river:#9fc3e2;--road:#d6dad2;--net:#27342f;--zone:#1f6e87;--natura:#4f8a47;--herit:#b07a1a;--mil:#8a8f8b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#4a3aa7;--s8:#e34948;--s9:#8c5a2b;--gas:#a8a69f;
+  --el21:#3b4450;--cool:#0f8fb3;--ind:#7a7a1f;
+  --z-zab:#c4262e;--z-uvj:#d96c00;--z-pre:#a88a00;--z-pri:#1f8a5b;
+  --o1:#104281;--o2:#2a78d6;--o3:#86b6ef;--o4:#5f5e5a;--o5:#c3c2b7;--o6:#8a6d3b;
+  --f-sans:"IBM Plex Sans",system-ui,"Segoe UI",Roboto,sans-serif;--f-cond:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#0e1211;--surface:#161b1a;--surface-2:#1b2120;--ink:#e9edea;--ink-2:#b0bab5;--ink-3:#8a948f;--line:#29302e;--line-2:#3a4240;--grid:#232a28;
+  --accent:#5db0cc;--accent-soft:#16303a;--crit-bg:#3a1818;--crit-ink:#f19a9a;--good-bg:#15311a;--good-ink:#8fd98f;--warn-bg:#3a2c0e;--warn-ink:#f3c766;
+  --map-bg:#121716;--river:#2c587a;--road:#2a3230;--net:#d5ddd9;--zone:#5db0cc;--natura:#6fae66;--herit:#d9a441;--mil:#7b817e;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--s7:#9085e9;--s8:#e66767;--s9:#c08a55;--gas:#6b6a65;
+  --el21:#c9d0d8;--cool:#3fb6d8;--ind:#b5b54a;
+  --z-zab:#ff6b6b;--z-uvj:#ffa94d;--z-pre:#ffd43b;--z-pri:#4fd1a1;
+  --o1:#9ec5f4;--o2:#3987e5;--o3:#1c5cab;--o4:#b4b2a9;--o5:#5f5e5a;--o6:#b99a64;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0e1211;--surface:#161b1a;--surface-2:#1b2120;--ink:#e9edea;--ink-2:#b0bab5;--ink-3:#8a948f;--line:#29302e;--line-2:#3a4240;--grid:#232a28;
+  --accent:#5db0cc;--accent-soft:#16303a;--crit-bg:#3a1818;--crit-ink:#f19a9a;--good-bg:#15311a;--good-ink:#8fd98f;--warn-bg:#3a2c0e;--warn-ink:#f3c766;
+  --map-bg:#121716;--river:#2c587a;--road:#2a3230;--net:#d5ddd9;--zone:#5db0cc;--natura:#6fae66;--herit:#d9a441;--mil:#7b817e;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--s7:#9085e9;--s8:#e66767;--s9:#c08a55;--gas:#6b6a65;
+  --el21:#c9d0d8;--cool:#3fb6d8;--ind:#b5b54a;
+  --z-zab:#ff6b6b;--z-uvj:#ffa94d;--z-pre:#ffd43b;--z-pri:#4fd1a1;
+  --o1:#9ec5f4;--o2:#3987e5;--o3:#1c5cab;--o4:#b4b2a9;--o5:#5f5e5a;--o6:#b99a64;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--f-sans);padding-inline:16px;padding-block:14px 40px}
+.wrap{max-width:1680px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.top>div{min-width:0}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+h1{font:600 21px/1.15 var(--f-cond);margin:0;letter-spacing:.005em;text-wrap:balance}
+h2{font:600 14px/1.2 var(--f-cond);margin:0;letter-spacing:.02em}
+.sub{color:var(--ink-2);font-size:12.5px;margin-top:3px;max-width:80ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 11.5px var(--f-mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good)}
+.dot.w{background:var(--warn)}
+.dot.e{background:var(--crit)}
+.banner{font-size:12.5px;color:var(--warn-ink);background:var(--warn-bg);border-radius:8px;padding:8px 12px}
+.banner.e{color:var(--crit-ink);background:var(--crit-bg)}
+.okmsg{font-size:12px;color:var(--good-ink)}
+.nochart{font-size:12px;color:var(--ink-3);padding:20px 0}
+.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.presets .lbl{margin-right:4px}
+.btn{font:500 12.5px var(--f-cond);padding:6px 11px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer}
+.btn:hover{border-color:var(--ink-3)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn.sm{padding:3px 8px;font-size:11.5px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:focus-visible,.seg input:focus-visible+label,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lbl{font:600 10.5px var(--f-cond);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.grid3{display:grid;grid-template-columns:350px minmax(0,1fr) 340px;gap:14px;align-items:start}
+@media (max-width:1320px){.grid3{grid-template-columns:340px minmax(0,1fr)}.kpis{grid-column:1/-1}}
+@media (max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.group{padding-top:10px;margin-top:10px;border-top:1px solid var(--line-2)}
+.group:first-child{border-top:0;margin-top:0;padding-top:0}
+.slider{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;margin-top:6px}
+.slider .name{font-weight:500;font-size:13px}
+.slider .big{font:500 13px var(--f-mono)}
+.slider input{grid-column:1/-1;width:100%}
+.ticks{grid-column:1/-1;position:relative;height:16px;font:400 10.5px var(--f-mono);color:var(--ink-3)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span::before{content:"";position:absolute;left:50%;top:-4px;width:1px;height:4px;background:var(--ink-3)}
+.ticks span:first-child{transform:none}.ticks span:first-child::before{left:0}
+.ticks span:last-child{transform:translateX(-100%)}.ticks span:last-child::before{left:auto;right:0}
+.hint{font-size:11.5px;color:var(--ink-2);grid-column:1/-1;margin-top:2px}
+input[type=range]{accent-color:var(--accent);min-width:0;height:18px}
+.mrow{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:3px 8px;padding:8px 0;border-top:1px solid var(--line)}
+.mrow:first-of-type{border-top:0}
+.sw{width:10px;height:10px;border-radius:2px;margin-top:4px}
+.mname{font-weight:500;font-size:13px;line-height:1.25}
+.mname small{display:block;font-weight:400;color:var(--ink-3);font-size:11px}
+.lc{font:500 11.5px var(--f-mono);color:var(--ink-2);white-space:nowrap;text-align:right}
+.mctl{grid-column:2/-1;display:flex;align-items:center;gap:8px;min-width:0}
+.mctl input[type=range]{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;flex:none;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{font:500 11px var(--f-cond);padding:3px 7px;cursor:pointer;color:var(--ink-2);border-left:1px solid var(--line)}
+.seg label:first-of-type{border-left:0}
+.seg input:checked+label{background:var(--ink);color:var(--surface)}
+.val{font:500 11.5px var(--f-mono);min-width:70px;text-align:right;white-space:nowrap}
+.mrow.off .mname,.mrow.off .val{color:var(--ink-3)}
+.flag{grid-column:2/-1;font-size:11px;color:var(--warn-ink);background:var(--warn-bg);border-radius:4px;padding:2px 6px}
+.fixed-note{font-size:11.5px;color:var(--ink-2);background:var(--surface-2);border-radius:6px;padding:6px 8px;margin-top:6px}
+details{margin-top:10px;border-top:1px solid var(--line-2);padding-top:10px}
+summary{cursor:pointer;font:600 12px var(--f-cond);letter-spacing:.04em;color:var(--ink-2)}
+.adv{display:grid;gap:8px;margin-top:8px}
+.adv label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px}
+.adv input[type=number]{width:72px;font:500 12px var(--f-mono);padding:3px 6px;border:1px solid var(--line-2);border-radius:6px;background:var(--surface);color:var(--ink);text-align:right}
+select,input[type=text]{font:500 12px var(--f-sans);padding:4px 6px;border:1px solid var(--line-2);border-radius:6px;background:var(--surface);color:var(--ink)}
+select{max-width:100%;min-width:0;text-overflow:ellipsis}
+.row select{flex:1 1 150px}
+.mapwrap{position:relative}
+.mapwrap svg{display:block;width:100%;height:auto;background:var(--map-bg);border-radius:8px;border:1px solid var(--line);touch-action:none;cursor:grab}
+.mapwrap svg:active{cursor:grabbing}
+.mapwrap svg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mapbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.mapbar .sp{flex:1}
+.zoomctl{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:4px;z-index:2}
+.zoomctl button{width:30px;height:30px;font:600 15px var(--f-cond);border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer;padding:0}
+.zoomctl button:hover{border-color:var(--ink-3)}
+.lpanel{position:absolute;right:8px;top:8px;bottom:8px;width:min(360px,calc(100% - 56px));background:var(--surface);border:1px solid var(--line-2);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.16);z-index:4;display:flex;flex-direction:column;font-size:12.5px}
+.lpanel[hidden]{display:none}
+@media (max-width:700px){.lpanel{position:static;width:auto;max-height:65vh;margin-top:8px;box-shadow:none}.mapbar .note{display:none}}
+.lp-head{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+.lp-body{overflow:auto;padding:4px 10px 10px}
+.lp-sec{padding:8px 0;border-bottom:1px solid var(--line)}
+.lp-l{display:flex;align-items:flex-start;gap:6px;padding:2px 0;cursor:pointer;line-height:1.3}
+.lp-l[hidden]{display:none}
+.lp-l input{margin-top:2px;flex:none}
+.lp-l small{color:var(--ink-3);font:400 10.5px var(--f-mono)}
+.lp-rng{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--ink-2)}
+.lp-rng input{flex:1}
+.lp-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.lp-plan{margin-top:8px}
+.lp-ph{font:600 12px var(--f-cond);letter-spacing:.03em;color:var(--ink);margin:4px 0}
+.lp-list{border:1px solid var(--line);border-radius:6px;margin:4px 0;padding:0 8px;background:var(--surface-2);border-top:1px solid var(--line)}
+.lp-list summary{padding:6px 0;font:500 12.5px var(--f-sans);color:var(--ink);letter-spacing:0}
+.lp-list summary small{color:var(--ink-3)}
+.lp-list[open]{padding-bottom:6px}
+.lp-sk{font:600 10px var(--f-cond);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:6px 0 2px}
+.lp-sk[hidden]{display:none}
+#lp-q{width:100%;margin:2px 0 4px}
+.sw2{display:inline-block;width:14px;height:10px;border-radius:2px;flex:none;margin-top:3px}
+.sw2.ln{height:0;border-top:3px solid;border-radius:0;margin-top:7px}
+.sw2.pt{width:9px;height:9px;border-radius:50%}
+.rz{display:inline-block;font:600 10px var(--f-cond);letter-spacing:.05em;padding:0 6px;border-radius:999px;color:#fff;vertical-align:1px;white-space:nowrap}
+.rz-zabrana{background:var(--z-zab)}.rz-uvjet{background:var(--z-uvj)}.rz-preporuka{background:var(--z-pre)}.rz-prilika{background:var(--z-pri)}
+:root[data-theme="dark"] .rz{color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rz{color:#111}}
+.rzl{display:inline-flex;align-items:center;gap:5px;font-size:12px;margin-right:10px;cursor:pointer}
+.rzl small{color:var(--ink-3);font:400 10.5px var(--f-mono)}
+.rzsw{display:inline-block;width:16px;height:11px;border-radius:2px;border:1.5px solid}
+.rzsw-zabrana{border-color:var(--z-zab);background:repeating-linear-gradient(45deg,var(--z-zab) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,var(--z-zab) 0 2px,transparent 2px 5px)}
+.rzsw-uvjet{border-color:var(--z-uvj);background:repeating-linear-gradient(45deg,var(--z-uvj) 0 2px,transparent 2px 5px)}
+.rzsw-preporuka{border-color:var(--z-pre);border-style:dashed;background:radial-gradient(var(--z-pre) 1.2px,transparent 1.4px) 0 0/5px 5px}
+.rzsw-prilika{border-color:var(--z-pri);background:repeating-linear-gradient(-45deg,var(--z-pri) 0 1.5px,transparent 1.5px 5px)}
+.pplegend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;color:var(--ink-2)}
+.pplegend[hidden]{display:none}
+.pplegend .note{flex-basis:100%}
+.ppl{display:flex;flex-wrap:wrap;gap:4px 12px;flex-basis:100%}
+.ppl span{display:inline-flex;align-items:center;gap:5px}
+.ppl small{color:var(--ink-3)}
+.ppstatus{position:absolute;left:50px;top:12px;font-size:12px;background:var(--surface);border:1px solid var(--line-2);border-radius:6px;padding:4px 8px;z-index:3}
+.ppstatus[hidden]{display:none}
+.ppstatus.e{color:var(--crit-ink);background:var(--crit-bg)}
+:root[data-theme="dark"] #g-pod .pod-inv{filter:invert(1) hue-rotate(180deg) brightness(.85)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #g-pod .pod-inv{filter:invert(1) hue-rotate(180deg) brightness(.85)}}
+.tip hr{border:0;border-top:1px solid var(--line);margin:5px 0}
+.bljesak{animation:bljesak .8s ease-in-out 3}
+@keyframes bljesak{0%,100%{opacity:1}50%{opacity:.1}}
+#map-panel.full{position:fixed;inset:0;z-index:50;border-radius:0;overflow:auto;display:flex;flex-direction:column}
+#map-panel.full .mapwrap{flex:1;min-height:0}
+#map-panel.full .mapwrap svg{height:calc(100vh - 170px);width:100%}
+body.nofl{overflow:hidden}
+.ppsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media (max-width:980px){.ppsum{grid-template-columns:minmax(0,1fr)}}
+.ppc{background:var(--surface-2);border-radius:8px;padding:9px 10px;min-width:0}
+.ppc .k{font-size:11.5px;color:var(--ink-2)}
+.ppc .v{font:500 13px var(--f-sans);margin-top:3px;line-height:1.35}
+.ppc .d{font-size:11px;color:var(--ink-3);margin-top:4px;line-height:1.35}
+.ppc.crit{background:var(--crit-bg)}.ppc.crit .v{color:var(--crit-ink)}
+#pp-tbl tr[data-suk]{cursor:pointer}
+#pp-tbl tr[data-suk]:hover td{background:var(--surface-2)}
+#pp-tbl td{vertical-align:top}
+#pp-tbl td.l{min-width:150px}
+#pp-tbl tr.ppg td{font:600 12px var(--f-cond);letter-spacing:.02em;color:var(--ink);background:var(--surface-2);text-align:left;white-space:normal;padding-top:8px}
+.maptools{display:flex;align-items:center;gap:10px;flex:1;min-width:240px;max-width:520px}
+.maptools input{flex:1}
+.year{font:600 18px var(--f-cond);min-width:48px;text-align:right}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line-2);border-radius:6px;padding:7px 9px;font-size:12px;max-width:330px;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:11.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lsq{width:12px;height:10px;border-radius:2px;display:inline-block}
+.lln{width:18px;height:0;border-top:2.5px solid;display:inline-block}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2)}
+.stats b{font:500 12.5px var(--f-mono);color:var(--ink)}
+.kpis{display:grid;gap:12px}
+.hero{border-radius:10px;padding:14px;border:1px solid var(--line);background:var(--surface)}
+.hero.ok{background:var(--good-bg);border-color:transparent}
+.hero.bad{background:var(--crit-bg);border-color:transparent}
+.hero .num{font:600 40px/1 var(--f-cond);margin:6px 0 4px}
+.hero.ok .num,.hero.ok .st{color:var(--good-ink)}
+.hero.bad .num,.hero.bad .st{color:var(--crit-ink)}
+.st{font:500 12.5px var(--f-sans);display:flex;align-items:center;gap:6px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{background:var(--surface-2);border-radius:8px;padding:9px 10px;min-width:0}
+.tile .k{font-size:11.5px;color:var(--ink-2);line-height:1.25}
+.tile .v{font:600 20px/1.15 var(--f-cond);margin-top:3px}
+.tile .v small{font:400 11.5px var(--f-sans);color:var(--ink-3);margin-left:3px}
+.tile .d{font-size:11px;color:var(--ink-3);margin-top:2px}
+.tile.crit .v{color:var(--crit-ink)}
+.meter{height:8px;border-radius:4px;background:var(--grid);position:relative;overflow:hidden;margin-top:6px}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:4px}
+.meter b{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.head3{background:var(--surface-2);border-radius:8px;padding:8px 9px}
+.head3 .k{font-size:11px;color:var(--ink-2);line-height:1.2}
+.head3 .v{font:600 18px/1.15 var(--f-cond);margin-top:2px}
+.orow{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 8px;font-size:12.5px;align-items:baseline;padding:3px 0}
+.orow .n{font:500 13px var(--f-mono)}
+.orow .s{grid-column:2/-1;font-size:11px;color:var(--ink-3)}
+.risk{margin-top:8px;font-size:11.5px;color:var(--warn-ink);background:var(--warn-bg);border-radius:6px;padding:6px 8px}
+.bar{display:flex;height:7px;border-radius:3px;overflow:hidden;background:var(--grid);margin:6px 0 2px}
+.bar i{display:block;height:100%}
+.bar i+i{border-left:2px solid var(--surface)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:1100px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.clegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--ink-2);margin:4px 0 6px}
+.clegend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.cbox{position:relative;height:210px}
+.sm+.sm{margin-top:14px}
+.sm h3{font:600 12.5px var(--f-cond);margin:0;color:var(--ink);letter-spacing:.02em}
+.merit svg{width:100%;height:auto;display:block}
+.tabs{display:inline-flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden}
+.tabs button{font:500 11.5px var(--f-cond);border:0;background:var(--surface);color:var(--ink-2);padding:4px 10px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.tscroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th{font:600 10.5px var(--f-cond);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td.l{text-align:left;white-space:normal}
+td.pos{color:var(--good-ink)} td.neg{color:var(--crit-ink)}
+.pill{display:inline-block;font:500 10.5px var(--f-cond);letter-spacing:.04em;padding:1px 7px;border-radius:999px}
+.p-on{background:var(--good-bg);color:var(--good-ink)}
+.p-idle{background:var(--warn-bg);color:var(--warn-ink)}
+.p-off{background:var(--grid);color:var(--ink-3)}
+tfoot td{font-weight:600;border-bottom:0}
+.check{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ck{font:400 11.5px var(--f-mono);padding:3px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line)}
+.ck.bad{border-color:var(--warn);background:var(--warn-bg);color:var(--warn-ink)}
+.note{font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.scnlist{display:grid;gap:4px;margin-top:8px;max-height:220px;overflow:auto}
+.scn{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;font-size:12.5px;padding:4px 6px;border:1px solid var(--line);border-radius:6px}
+.scn small{color:var(--ink-3);font:400 11px var(--f-mono)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.err{font-size:12px;color:var(--crit-ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="lbl" id="lbl-grad">Plan grijanja i hlađenja · scenarijski dashboard</div>
+      <h1 id="naslov">Scenariji dekarbonizacije grijanja</h1>
+      <div class="sub" id="sub-opis">Izračun radi Excel nad Master tablicom grada (listovi DB_*). Ako Excel nije dostupan, prikaz prelazi na JS presliku motora i to piše u oznaci izračuna.</div>
+      <div class="chips">
+        <span class="chip" id="chip-master"><span class="dot w" id="dot-master"></span><span id="txt-master">Master · otvaram…</span></span>
+        <span class="chip" id="chip-engine"><span class="dot w" id="dot-engine"></span><span id="txt-engine">izračun: čekam Excel</span></span>
+        <span class="chip" id="chip-pip"><span class="dot w" id="dot-pip"></span><span id="txt-pip">karta · …</span></span>
+        <button class="btn sm" id="btn-pip" type="button" hidden>Spoji GIS</button>
+      </div>
+    </div>
+    <div class="presets" id="presets" role="group" aria-label="Unaprijed postavljeni scenariji"></div>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <div class="grid3">
+    <aside class="panel" aria-label="Upravljanje scenarijem">
+      <div class="group">
+        <div class="lbl">Potražnja</div>
+        <div class="slider">
+          <label class="name" for="in-r">Prosječna stopa energetske obnove</label>
+          <span class="big" id="out-r">—</span>
+          <input type="range" id="in-r" min="0" max="4" step="0.02" value="0">
+          <div class="ticks" id="ticks-r" aria-hidden="true"></div>
+          <div class="hint" id="hint-r"></div>
+          <span class="seg" role="radiogroup" aria-label="Dinamika stope obnove" style="margin-top:6px">
+            <input type="radio" name="prof" id="prof-r" value="ravnomjerno" checked><label for="prof-r">Ista stopa svake godine</label>
+            <input type="radio" name="prof" id="prof-n" value="profil"><label for="prof-n" id="lbl-prof-n">Profil</label>
+          </span>
+        </div>
+      </div>
+      <div class="group">
+        <div class="lbl">Širenje centraliziranog sustava</div>
+        <div class="slider">
+          <label class="name" for="in-d" id="lbl-d">Isporuka centraliziranog sustava</label>
+          <span class="big" id="out-d">—</span>
+          <input type="range" id="in-d" min="0" max="100" step="0.5" value="0">
+          <div class="ticks" id="ticks-d" aria-hidden="true"></div>
+          <div class="hint" id="hint-d"></div>
+        </div>
+      </div>
+      <div class="group" id="grp-cts">
+        <div class="lbl">Mjere — izvori centraliziranog sustava</div>
+        <div id="ctl-cts"></div>
+        <div class="slider" style="margin-top:8px" id="blk-prek" hidden>
+          <span class="name" id="prek-naziv">Uvjetni prekidač</span>
+          <span class="seg" role="radiogroup" aria-label="Uvjetni prekidač">
+            <input type="radio" name="prek" id="prek-ne" value="ne" checked><label for="prek-ne">Ne</label>
+            <input type="radio" name="prek" id="prek-da" value="da"><label for="prek-da">Da</label>
+          </span>
+          <div class="hint" id="hint-prek"></div>
+        </div>
+      </div>
+      <div class="group" id="grp-sto">
+        <div class="lbl">Mjere — spremnik i fleksibilnost</div>
+        <div id="ctl-sto"></div>
+      </div>
+      <div class="group" id="grp-dec">
+        <div class="lbl">Mjere — decentralizirano grijanje</div>
+        <div id="ctl-dec"></div>
+      </div>
+      <div class="group" id="grp-cool">
+        <div class="lbl">Mjere — hlađenje</div>
+        <div id="ctl-cool"></div>
+      </div>
+      <div class="group" id="grp-ind">
+        <div class="lbl">Mjere — industrija (izvan bilance centraliziranog sustava)</div>
+        <div id="ctl-ind"></div>
+      </div>
+      <div class="group" id="grp-el">
+        <div class="lbl">Mjere — električna energija</div>
+        <div id="ctl-el"></div>
+        <div class="slider" style="margin-top:8px" id="blk-el" hidden>
+          <span class="name">Obračun izravnog električnog grijanja</span>
+          <span class="seg" role="radiogroup" aria-label="Obračun izravnog električnog grijanja">
+            <input type="radio" name="elob" id="elob-k" value="konzervativno" checked><label for="elob-k">Konzervativno</label>
+            <input type="radio" name="elob" id="elob-n" value="niskougljično"><label for="elob-n">Niskougljično</label>
+          </span>
+          <div class="hint" id="hint-el"></div>
+        </div>
+      </div>
+      <details id="adv">
+        <summary>Pretpostavke i sloj potpora</summary>
+        <div class="adv">
+          <label for="in-res" id="blk-res" hidden><span id="lbl-res">Zajednički resurs</span>
+            <select id="in-res"></select></label>
+          <label for="in-plin">Fosilni vršni plin dopušten do
+            <select id="in-plin"></select></label>
+          <div class="lbl" style="margin-top:4px">Intenzitet potpora (%)</div>
+          <div class="adv" id="subs" style="margin-top:0"></div>
+          <div class="note" id="subs-note"></div>
+        </div>
+      </details>
+    </aside>
+
+    <section class="panel" aria-label="Karta" id="map-panel">
+      <div class="phead">
+        <h2>Karta rezultante — <span id="map-year-t">—</span></h2>
+        <div class="maptools">
+          <label class="lbl" for="in-y">Godina</label>
+          <input type="range" id="in-y" min="2026" max="2050" step="1" value="2050">
+          <span class="year" id="out-y">—</span>
+        </div>
+      </div>
+      <div class="mapbar" role="toolbar" aria-label="Alati karte">
+        <button class="btn sm" type="button" id="btn-slojevi" aria-expanded="false" aria-controls="lpanel">Slojevi</button>
+        <button class="btn sm" type="button" id="btn-preklop" aria-pressed="false">Preklop ograničenja</button>
+        <span class="sp"></span>
+        <span class="note">kotačić / dva prsta = zum · povlačenje = pomak</span>
+        <button class="btn sm" type="button" id="btn-full" aria-pressed="false">Cijeli zaslon</button>
+      </div>
+      <div class="mapwrap" id="mapwrap">
+        <svg id="map" role="img" aria-label="Karta"></svg>
+        <div class="zoomctl" role="group" aria-label="Zum karte">
+          <button type="button" id="z-in" title="Približi" aria-label="Približi">+</button>
+          <button type="button" id="z-out" title="Udalji" aria-label="Udalji">−</button>
+          <button type="button" id="z-fit" title="Početni prikaz" aria-label="Početni prikaz">⌂</button>
+          <button type="button" id="z-grad" title="Cijelo područje (sve podloge)" aria-label="Cijelo područje">G</button>
+        </div>
+        <div class="ppstatus" id="pp-status" hidden></div>
+        <div class="lpanel" id="lpanel" hidden></div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <div class="pplegend" id="pp-legend" hidden></div>
+      <div class="legend">
+        <span><i class="lln" style="border-color:var(--net)"></i>postojeća toplinska mreža</span>
+        <span><i class="lsq" style="background:var(--zone);opacity:.45"></i>zona širenja (priključeno)</span>
+        <span><i class="lsq" style="border:1.5px dashed var(--zone)"></i>zona — još nije priključena</span>
+        <span><i class="lln" style="border-color:var(--ink-3);border-top-style:dashed"></i>trasa — mjera neaktivna</span>
+        <span>krug = proizvodnja mjere (GWh)</span>
+      </div>
+      <div class="stats" id="map-stats"></div>
+    </section>
+
+    <aside class="kpis" aria-label="Pokazatelji">
+      <div class="hero" id="hero">
+        <div class="lbl" id="hero-l">Pokrivenost potrebe za grijanjem OIE-om</div>
+        <div class="num" id="hero-n">—</div>
+        <div class="st" id="hero-s">—</div>
+      </div>
+      <div class="panel">
+        <div class="phead"><h2>Osnovni parametri</h2><span class="lbl" id="kp-y">—</span></div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+      <div class="panel">
+        <div class="phead"><h2>Ulaganja do <span id="cx-y">—</span></h2><span class="lbl">mil. EUR, bez PDV-a</span></div>
+        <div class="heads" id="cx-heads"></div>
+        <div id="cx-owners"></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="panel" id="pp-panel" aria-label="Preklop mjera s ograničenjima prostornih planova" hidden>
+    <div class="phead"><h2>Preklop mjera s ograničenjima prostornih planova</h2><span class="lbl" id="pp-lbl">razine su prijedlog [P]</span></div>
+    <div class="ppsum" id="pp-sum"></div>
+    <div class="row" id="pp-filt" style="margin-bottom:6px"></div>
+    <div class="tscroll" style="max-height:420px;overflow:auto"><table id="pp-tbl"></table></div>
+    <p class="note" id="pp-note"></p>
+  </section>
+
+  <div class="grid2">
+    <section class="panel" aria-label="Opskrba toplinom po godinama">
+      <div class="phead"><h2>Opskrba toplinom po izvorima</h2><span class="lbl">GWh/god</span></div>
+      <div class="sm">
+        <h3>Centralizirani sustav — proizvodnja na pragu mreže</h3>
+        <div class="clegend" id="lg-cts"></div>
+        <div class="cbox"><canvas id="ch-cts" role="img" aria-label="Složeni površinski graf proizvodnje centraliziranog sustava po izvorima">Proizvodnja centraliziranog sustava po izvorima.</canvas></div>
+      </div>
+      <div class="sm" id="sm-dec">
+        <h3>Decentralizirano — korisna toplina izvan obuhvata centraliziranog sustava</h3>
+        <div class="clegend" id="lg-dec"></div>
+        <div class="cbox"><canvas id="ch-dec" role="img" aria-label="Složeni površinski graf decentralizirane opskrbe po izvorima">Decentralizirana opskrba po izvorima.</canvas></div>
+      </div>
+    </section>
+    <section class="panel merit" aria-label="Krivulja troška">
+      <div class="phead"><h2>Redoslijed mjera po LCOH-u — <span id="mr-y">—</span></h2>
+        <div class="tabs" role="group" aria-label="Skup izvora"><button id="tab-cts" aria-pressed="true">Centralizirano</button><button id="tab-dec" aria-pressed="false">Decentralizirano</button></div></div>
+      <div class="note" style="margin-bottom:6px">Širina stupca = dopuštena proizvodnja, visina = LCOH po kojem se rangira. Puni dio je angažiran, blijedi ostaje neiskorišten; ▪ = fiksirana mjera. Crta je potreba te godine.</div>
+      <svg id="merit" viewBox="0 0 640 330" role="img" aria-label="Mjere poredane po LCOH-u s angažiranom količinom"></svg>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="panel" aria-label="Kumulativna ulaganja po nositelju">
+      <div class="phead"><h2>Kumulativna ulaganja po nositelju</h2><span class="lbl">mil. EUR</span></div>
+      <div class="clegend" id="lg-inv"></div>
+      <div class="cbox" style="height:250px"><canvas id="ch-inv" role="img" aria-label="Složeni površinski graf kumulativnih ulaganja po nositelju">Kumulativna ulaganja po nositelju.</canvas></div>
+    </section>
+    <section class="panel" aria-label="Scenariji">
+      <div class="phead"><h2>Spremanje i usporedba scenarija</h2><span class="lbl" id="scn-lbl">u pregledniku i u Masteru</span></div>
+      <div class="row">
+        <label class="lbl" for="scn-name">Naziv</label>
+        <input type="text" id="scn-name" placeholder="Naziv scenarija (npr. sjednica, datum, varijanta)" style="flex:1;min-width:180px">
+        <button class="btn" id="scn-save">Spremi</button>
+        <button class="btn" id="scn-master" disabled title="Upisuje red u list DB_Scenariji">Upiši u Master</button>
+      </div>
+      <div class="err" id="scn-err" hidden></div><div class="okmsg" id="scn-ok" hidden></div>
+      <div class="scnlist" id="scn-list"></div>
+      <div class="row" style="margin-top:10px">
+        <label class="lbl" for="cmp-a">Usporedi</label>
+        <select id="cmp-a"></select><span class="note">i</span><select id="cmp-b"></select>
+      </div>
+      <div class="tscroll" style="margin-top:8px"><table id="cmp"></table></div>
+      <p class="note" id="scn-note">„Spremi” pamti scenarij u ovom pregledniku; „Upiši u Master” upisuje ulaze i ključne rezultate u list DB_Scenariji (Master ne smije biti otvoren u Excelu).</p>
+    </section>
+  </div>
+
+  <section class="panel" aria-label="Uključene mjere">
+    <div class="phead"><h2>Uključene mjere — <span id="tb-y">—</span></h2><span class="lbl">stanje za odabranu godinu</span></div>
+    <div class="tscroll"><table id="tbl"></table></div>
+    <div class="lbl" style="margin-top:12px" id="lbl-kontrola">Kontrola naspram Mastera</div>
+    <div class="check" id="check"></div>
+  </section>
+
+  <p class="note" id="foot"></p>
+</div>
+
+<script src="/static/vendor/chart.umd.js"></script><!-- Chart.js 4.4.1 (MIT), lokalna kopija s cdnjs, vidi vendor/IZVOR.txt -->
+
+<script src="/static/karta_pp.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
