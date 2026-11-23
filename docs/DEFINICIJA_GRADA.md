@@ -40,7 +40,7 @@ Brojke napisane izravno u definiciji motor boja narančasto ako je kvaliteta `P`
 | `KONTROLNE_GODINE` | da | putanje po kontrolnim godinama (dio 6) |
 | `KONTROLA`, `KONTROLA_OPIS` | preporučeno | usporedba motora s Masterom za ciljni scenarij (dio 7) |
 | `PRESETI` | ne | brzi scenariji (dio 8) |
-| `SUCELJE` | da (`isporuka_max`) | tekstovi i prikaz (dio 9) |
+| `SUCELJE` | preporučeno | tekstovi i prikaz (dio 9) |
 | `RIZIK` | ne | istražni rizik izvan zbroja: `mjera`, `naziv`, `tekst` s `{trosak_min}` …, `trosak_min`, `trosak_max`, `gubitak_min`, `gubitak_max` |
 
 ## 3. Skalari
@@ -156,7 +156,7 @@ na Master — izračuna ih Excel.
 
 | Polje | Sadržaj |
 |---|---|
-| `isporuka_max` | gornja granica klizača isporuke (GWh) — odluka voditelja plana |
+| `isporuka_max` | gornja granica klizača isporuke (GWh) — odluka voditelja plana; ako je izostavljena ili manja, uzima se 1,5 × bazna isporuka |
 | `naslov` | naslov stranice |
 | `oznake_r`, `oznake_isporuke` | oznake na klizačima: `[(vrijednost, 'tekst')]` |
 | `plin_godine` | ponuđene godine za fosilni vršni plin: `[(godina, 'tekst')]` |

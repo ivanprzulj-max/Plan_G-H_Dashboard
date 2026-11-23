@@ -253,4 +253,4 @@ sljedeći `git pull` dovodi u sukob.
 | „Upiši u Master” odbija upis | Master je otvoren u Excelu; zatvorite ga i ponovite. |
 | Paritet nije `U REDU` | Parametri su iz druge verzije Mastera — ponovite C-7; ako i dalje odstupa, prijavite kao grešku jezgre. |
 | Znakovi č, ć, ž krivo ispisani ili `UnicodeEncodeError` | `$env:PYTHONIOENCODING = "utf-8"` prije skripti. |
-| U zadacima ostao skriveni Excel | Ne gasite Excel napamet: zatvorite aplikaciju (Ctrl+C); vlastitu instancu gasi sama. Tuđe Office procese nikad ne gasiti. |
+| U Upravitelju zadataka ostao skriveni Excel | Nakon zatvaranja aplikacije ili skripte njezina skrivena instanca Excela zna ostati još do oko minute pa nestane sama (izmjereno 3–60 s). Ne gasite Excel napamet — među procesima može biti i vaš otvoreni dokument. |

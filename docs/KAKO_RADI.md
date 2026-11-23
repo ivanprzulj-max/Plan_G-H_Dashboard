@@ -165,7 +165,8 @@ skriptama zadaje se s `--podaci` ili varijablom `PGH_PODACI`.
 - **Zauzet Excel.** `RPC_E_CALL_REJECTED` i `RPC_E_SERVERCALL_RETRYLATER` znače „pokušaj ponovno” — pozivi nakon
   otvaranja knjige omotani su ponavljanjem (`_retry`).
 - **Gašenje.** Vlastita instanca gasi se s `Quit`; ako ne odgovori, prekida se samo taj proces preko ručke otvorene
-  pri pokretanju. Tuđi Office procesi se nikad ne gase.
+  pri pokretanju. Tuđi Office procesi se nikad ne gase. Nakon `Quit` Excel se zna gasiti i do minute (izmjereno 3–60 s);
+  to nije zaostala instanca.
 - **Pomak redaka u Masteru.** Umetnuti redak u izvornom listu pomiče ono što formule motora čitaju. Nakon svake
   revizije Mastera provjeriti reference (`ULAZI_MOTORA.md`) i ponovno izgraditi motor.
 - **Kontrolne godine.** Bazna godina putanja mora biti ≤ 2026.; referentna putanja isporuke u prvoj kontrolnoj
