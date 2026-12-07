@@ -254,16 +254,22 @@ Preslika je samostalna stranica: isto sučelje i ista karta, brojke računa preg
    ```
 
    Nastaju `<mapa podataka>\preslika\<grad>_dashboard.html` i `<grad>_dashboard_files.json` (popis datoteka karte).
+   Stranica je potpuna i spremna za objavu: uz naslov nosi i kratak opis za pretragu (oznaka `claude:search`), koji
+   skripta sastavlja iz naziva grada i onoga što stranica prikazuje. Drukčiji opis zadaje se s `--opis "…"`: dvije
+   do četiri rečenice, manje od 600 znakova, samo ono što se na stranici i vidi (bez imena osoba i bez podataka kojih
+   na stranici nema).
 3. U Claude Codeu: *„Objavi `<…>\preslika\<grad>_dashboard.html` kao artefakt; prateće datoteke karte su u
-   `<grad>_dashboard_files.json`.”* Claude prije objave pročita stranicu, objavi je i vrati poveznicu. Artefakt je
-   u početku privatan; dijeljenje poveznicom uključuje vlasnik.
+   `<grad>_dashboard_files.json`.”* Claude prije objave pročita stranicu, objavi je (stranicu kao `index.html`,
+   datoteke karte pod putanjama iz popisa) i vrati poveznicu. Artefakt je u početku privatan; dijeljenje poveznicom
+   uključuje vlasnik.
 4. Pri svakoj novoj verziji objavljujte **na istu adresu** (recite Claudeu da ažurira postojeći artefakt), da
    poveznice koje ste podijelili ostanu valjane. Adresu zapišite u dnevnik grada.
 
 Prije dijeljenja provjerite da u stranici nema ničega povjerljivog: preslika nosi parametre iz Mastera i nazive
 mjera. Tko ima poveznicu, vidi sve.
 
-Za objavu izvan Claudea (bilo koji statički poslužitelj) dodajte `--samostalno` i uz stranicu kopirajte mapu `karta\`.
+Ista stranica radi i izvan Claudea, na bilo kojem statičkom poslužitelju: uz nju kopirajte mapu `karta\`. Ako alat
+za objavu kostur stranice (`<html>…</html>`) dodaje sam i traži samo sadržaj, gradite s `--bez-kostura`.
 
 ---
 

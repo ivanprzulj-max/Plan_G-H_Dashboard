@@ -37,4 +37,5 @@ se otvara dashboard; `http://127.0.0.1:8765/?paritet=1` javlja `U REDU`.
 biomase u „Pretpostavke i sloj potpora” (reže decentralizirane kotlove), fiksiranje izvora preko potrebe (poruka o
 skaliranju), spremanje i usporedba scenarija.
 
-Presliku demo-primjera gradi `python prototip\build_artifact.py --podaci C:\pgh-rad\demo\podaci --samostalno`.
+Presliku demo-primjera gradi `python prototip\build_artifact.py --podaci C:\pgh-rad\demo\podaci` (potpuna stranica,
+spremna za objavu ili za bilo koji statički poslužitelj).

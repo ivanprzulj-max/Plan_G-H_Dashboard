@@ -114,9 +114,13 @@ odstupanja (`docs/KARTA.md`, 2.2).
 
 ## Objava preslike
 
-`prototip/build_artifact.py --podaci <mapa>` daje stranicu bez kostura i popis pratećih datoteka karte. Objavi je
-alatom za artefakte (`file_path` = stranica, `files` = sadržaj `<grad>_dashboard_files.json`); pri novoj verziji
-ažuriraj **postojeći** artefakt da poveznica ostane ista. Prije objave pročitaj stranicu i provjeri K3.
+`prototip/build_artifact.py --podaci <mapa>` daje potpunu stranicu (`<!DOCTYPE html>`, naslov, opis za pretragu
+`claude:search`) i popis pratećih datoteka karte. Objavi je alatom za artefakte: stranica kao `index.html`, prateće
+datoteke pod putanjama iz `<grad>_dashboard_files.json` (objavljena putanja → lokalna datoteka). Ako tvoj alat za
+objavu kostur stranice dodaje sam i traži samo sadržaj, gradi s `--bez-kostura`. Pri novoj verziji ažuriraj
+**postojeći** artefakt da poveznica ostane ista i šalji samo datoteke karte koje su se promijenile. Prije objave
+pročitaj stranicu i provjeri K3; opis za pretragu smije navoditi samo ono što stranica sama prikazuje — ako ga
+mijenjaš (`--opis`), drži se dviju do četiriju rečenica i manje od 600 znakova.
 
 ## Konvencije
 

@@ -101,10 +101,14 @@ Uvjeti: svježi parametri (`dump_engine.py`) i paritet `U REDU`. Zatim:
 python prototip\build_artifact.py --podaci "<mapa podataka>"
 ```
 
+Izlaz je potpuna stranica spremna za objavu (`<!DOCTYPE html>`, naslov, opis za pretragu `claude:search` koji
+skripta sastavlja sama; drukčiji tekst: `--opis "…"`, dvije do četiri rečenice, manje od 600 znakova, samo ono što
+stranica prikazuje). Ako tvoj alat za objavu kostur stranice dodaje sam, gradi s `--bez-kostura`.
+
 Pročitaj izgrađenu stranicu, provjeri s korisnikom da ne nosi ništa povjerljivo, pa je objavi kao artefakt: stranica
-`preslika\<grad>_dashboard.html`, prateće datoteke iz `<grad>_dashboard_files.json` (objavljena putanja →
-lokalna datoteka). Pri svakoj novoj verziji ažuriraj **isti** artefakt da poveznica ostane ista; adresu upiši u
-dnevnik. Dijeljenje poveznicom uključuje vlasnik.
+`preslika\<grad>_dashboard.html` kao `index.html`, prateće datoteke iz `<grad>_dashboard_files.json` (objavljena
+putanja → lokalna datoteka). Pri svakoj novoj verziji ažuriraj **isti** artefakt da poveznica ostane ista i šalji
+samo datoteke karte koje su se promijenile; adresu upiši u dnevnik. Dijeljenje poveznicom uključuje vlasnik.
 
 ## 6. Na kraju svake sesije
 
