@@ -146,15 +146,15 @@ skriptama zadaje se s `--podaci` ili varijablom `PGH_PODACI`.
 
 | Datoteka | Nastaje | Sadržaj |
 |---|---|---|
-| `definicija_grada.py` | iz `predlozak/definicija_grada.py`, uz odluke voditelja plana | sve gradsko za motor i sučelje |
-| `DNEVNIK_GRADA.md` | iz `predlozak/DNEVNIK_GRADA.md` | odluke, stanje, otvorene stavke, objašnjenja odstupanja |
-| `ULAZI_MOTORA.md` | `skripte/popis_ulaza.py` | popis svih referenci motora na Master („ugovor o ulazima”) |
-| `params_lokalno.json` | `skripte/dump_engine.py` | meta, skalari `P` i tablica mjera `T` (za oba stanja prekidača), `ctrl`, zadano stanje, brzi scenariji, kontrola |
-| `engine_dump.json` | `skripte/dump_engine.py` | rezultati Excela za provjeru JS preslike (`?paritet=1`) |
-| `mapdata_lokalno.json` | iz GIS slojeva grada (`docs/KARTA.md`) | osnovna karta u pikselima |
-| `karta/…` | lanac `skripte/karta_pp/` | slojevi prostornih planova, razine ograničenja, presjeci s mjerama, podloge |
-| `karta_postavke.json` | iz `predlozak/karta_postavke.json` | veza s GIS poslužiteljem (bez lozinke) — neobavezno |
-| `karta_grada.py` | iz `predlozak/karta_grada.py` | postavke lanca karte prostornih planova — neobavezno |
+| `definicija_grada.py` | `skripte/novi_grad.py` (iz `predlozak/`), popunjava se uz odluke voditelja plana | sve gradsko za motor i sučelje |
+| `DNEVNIK_GRADA.md` | `skripte/novi_grad.py` (iz `predlozak/`) | odluke, stanje, otvorene stavke, objašnjenja odstupanja |
+| `ULAZI_MOTORA.md` | `skripte/izgradi.py` (`popis_ulaza.py`) | popis svih referenci motora na Master („ugovor o ulazima”) |
+| `params_lokalno.json` | `skripte/izgradi.py` (`dump_engine.py`) | meta, skalari `P` i tablica mjera `T` (za oba stanja prekidača), `ctrl`, zadano stanje, brzi scenariji, kontrola |
+| `engine_dump.json` | `skripte/izgradi.py` (`dump_engine.py`) | rezultati Excela za provjeru JS preslike (`?paritet=1`) |
+| `karta_grada.py` | `skripte/novi_grad.py` (iz `predlozak/`) | obuhvat karte, slojevi mjera i mreže, listovi i katalog prostornih planova — za kartu |
+| `mapdata_lokalno.json` | `skripte/karta_osnovna.py` iz GIS slojeva grada | osnovna karta u pikselima: mreža, zone, trase, lokacije |
+| `karta/…` | `skripte/karta_pp/izgradi_kartu.py` | slojevi prostornih planova, razine ograničenja, presjeci s mjerama, podloge |
+| `karta_postavke.json` | `skripte/novi_grad.py` (iz `predlozak/`) | veza s GIS poslužiteljem (bez lozinke) — neobavezno |
 | `preslika/…` | `prototip/build_artifact.py` | stranica za objavu i popis pratećih datoteka |
 
 ## 8. Tehničke zamke

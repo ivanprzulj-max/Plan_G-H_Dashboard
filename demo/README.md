@@ -16,19 +16,22 @@ planova. Služi i kao provjera jezgre: izmjena pravila izračuna mora proći i n
 
 ## Pokretanje
 
-Iz korijena repozitorija (PowerShell; mapa `C:\pgh-rad\demo` ne smije unaprijed sadržavati demo Master):
+Najjednostavnije: dvoklik na `Postavi.cmd` u korijenu repozitorija — radi sve navedeno i na kraju nudi dashboard.
+
+Ručno, iz korijena repozitorija (PowerShell):
 
 ```powershell
 $env:PYTHONIOENCODING = "utf-8"
 .venv\Scripts\python demo\izradi_demo_master.py C:\pgh-rad\demo
-.venv\Scripts\python skripte\build_engine.py C:\pgh-rad\demo\MasterSheet_Demo.xlsx --definicija demo\definicija_grada.py
-.venv\Scripts\python skripte\test_engine.py C:\pgh-rad\demo\MasterSheet_Demo.xlsx --tiho
-.venv\Scripts\python skripte\dump_engine.py C:\pgh-rad\demo\MasterSheet_Demo.xlsx --podaci C:\pgh-rad\demo\podaci
-.venv\Scripts\python app\app.py --master C:\pgh-rad\demo\MasterSheet_Demo.xlsx --podaci C:\pgh-rad\demo\podaci
+.venv\Scripts\python skripte\izgradi.py --podaci C:\pgh-rad\demo\podaci --master C:\pgh-rad\demo\MasterSheet_Demo.xlsx --definicija demo\definicija_grada.py --rad C:\pgh-rad\demo
+.venv\Scripts\python app\app.py --master C:\pgh-rad\demo\poslije\MasterSheet_Demo.xlsx --podaci C:\pgh-rad\demo\podaci
 ```
 
-Očekivano: gradnja bez grešaka u ćelijama i četiri retka kontrole sa statusom ✓; test završava s `U REDU`; u
-pregledniku se otvara dashboard; `http://127.0.0.1:8765/?paritet=1` javlja `U REDU`.
+Prva naredba stvara demo Master (mapa ga ne smije unaprijed sadržavati), druga ga kopira u `prije\` i `poslije\`,
+gradi motor u kopiji, provjerava ga i izvozi parametre.
+
+Očekivano: šest kvačica u sažetku, gradnja bez grešaka u ćelijama, četiri retka kontrole sa statusom ✓; u pregledniku
+se otvara dashboard; `http://127.0.0.1:8765/?paritet=1` javlja `U REDU`.
 
 Što isprobati u sučelju: gumb „S otpadnom toplinom” (uključuje prekidač i mjeru C3), promjena razine resursa
 biomase u „Pretpostavke i sloj potpora” (reže decentralizirane kotlove), fiksiranje izvora preko potrebe (poruka o

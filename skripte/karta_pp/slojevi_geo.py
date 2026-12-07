@@ -11,7 +11,8 @@ Izlaz: <dir>/geo_<list>.pkl = {sloj_cad: dict(...)} s ovim sastavnicama (shapely
 te bojama i debljinom. Geometrija je izrezana na okvir karte lista (bez tumača i pečata).
 Georeferenciranje se primjenjuje kasnije (pp_zajednicko.transformacija).
 
-Upotreba: python slojevi_geo.py <dir> <list> [<list> ...]
+Upotreba: python slojevi_geo.py <dir> <list> [<list> ...] --grad <karta_grada.py>
+(sve listove odjednom i ostale korake lanca pokreće izgradi_kartu.py)
 """
 import collections
 import os
@@ -114,6 +115,15 @@ def main():
     for oznaka in sys.argv[2:]:
         okv = shapely.box(*LISTOVI[oznaka]['okvir'])
         D = pickle.load(open(os.path.join(d, oznaka + '.pkl'), 'rb'))
+        # Slike maski (šrafure i plohe spremljene kao slike) leže uz <list>.pkl. Ako je u radnu mapu prenesen samo .pkl,
+        # slojevi bi bez upozorenja ostali bez ploha — zato se nepotpuna mapa odbija.
+        spremljene = (D.get('meta') or {}).get('slike_spremljene') or {}
+        nema = sorted({sl['ime'] for sl in D['slike'] if sl['sloj'] not in PRESKOCI and 'smask' in spremljene.get(sl['ime'], {})
+                       and not os.path.exists(os.path.join(d, f'{oznaka}_{sl["ime"]}_smask.npy'))})
+        if nema:
+            raise SystemExit(f'{oznaka}: u radnoj mapi nedostaje {len(nema)} slika maski (npr. {oznaka}_{nema[0]}_smask.npy) koje pripadaju uz '
+                             f'{oznaka}.pkl; bez njih bi slojevi ostali bez ploha. Ponovite izvlačenje slojeva tog lista: '
+                             f'izgradi_kartu.py … --od slojevi --listovi {oznaka}')
         po = collections.OrderedDict()
         nov = lambda: dict(fill=[], hatch=[], outl=[], cf=collections.Counter(), cs=collections.Counter(), lw=[], slike=[])
         for c in D['crtanja']:

@@ -530,7 +530,8 @@ function renderKPIs() {
 /* ---------------- karta ---------------- */
 function el(tag, attrs, parent) { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 let mapRefs = {};
-const ZONE = () => SU.zone || [];
+/* zone širenja i redoslijed priključenja: iz definicije grada (SUCELJE.zone) ili, ako ih ondje nema, iz karte (zone s toplinom g) */
+const ZONE = () => (SU.zone && SU.zone.length) ? SU.zone : [...((MAP && MAP.zones) || []), ...((MAP && MAP.zones_s4) || [])].filter(zn => typeof zn.g === 'number' && zn.g > 0).map(zn => ({id: zn.id, g: zn.g, uvjet: zn.uvjet || null}));
 const mjereTocke = pt => (pt.mjere || String(pt.id || '').split('+').map(s => s.trim())).filter(c => MJ[c]);
 function buildMap() {
   const svg = $('map'); svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${MAP.W} ${MAP.H}`);

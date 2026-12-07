@@ -12,13 +12,18 @@ Prije bilo kakvog rada pročitaj:
 - `UPUTA.md` — postupak korak po korak (postavljanje, demo, novi grad, karta, objava, održavanje);
 - `docs/DEFINICIJA_GRADA.md` — sva polja definicije grada;
 - `docs/KAKO_RADI.md` — pravila motora, ključevi, aplikacija, provjere, zamke;
+- `docs/KARTA.md` — kad se radi karta: pravila prikaza širenja mreže, ulazni slojevi, lanac prostornih planova;
 - dnevnik grada (`DNEVNIK_GRADA.md` u mapi podataka grada), ako postoji — tamo su odluke i stanje.
+
+Skill `pgh-dashboard` (`.claude/skills/pgh-dashboard/SKILL.md`; korisnik ga zove s `/pgh-dashboard <grad>`) nosi isti
+postupak kao slijed koraka za vođenje korisnika od praznog do objavljenog dashboarda.
 
 ## Kako voditi korisnika
 
-Na početku utvrdi: koji grad, gdje je Master, gdje je mapa podataka grada, tko je voditelj plana, je li prošao demo
-(UPUTA, dio B). Zatim idi redom po dijelu C. Odluke iz C-2 postavljaj **u krugovima pitanja**, svako s preporukom i
-kratkim obrazloženjem; dogovoreno zapiši u dnevnik grada prije gradnje. Ne preskači kapije:
+Na početku utvrdi: koji grad, gdje je Master, gdje je mapa podataka grada, tko je voditelj plana, je li prošao
+`Postavi.cmd` (UPUTA, dijelovi A i B). Ako mape podataka nema, stvori je s `skripte\novi_grad.py`. Zatim idi redom po
+dijelu C. Odluke iz C-2 postavljaj **u krugovima pitanja**, svako s preporukom i kratkim obrazloženjem; dogovoreno
+zapiši u dnevnik grada prije gradnje. Ne preskači kapije:
 
 | Kapija | Prije čega | Što korisnik odobrava |
 |---|---|---|
@@ -68,9 +73,20 @@ kratkim obrazloženjem; dogovoreno zapiši u dnevnik grada prije gradnje. Ne pre
 | Pravilo izračuna (jezgra) | `skripte/build_engine.py` (formule; izvor istine), `skripte/test_engine.py` (`reference`), `app/static/app.js` (`run`) — uvijek sve tri |
 | Raspored listova `DB_*` | `build_engine.py` (`Plan`); čitanje ide preko meta (`app/db_listovi.py`) |
 | Sučelje | `app/static/index.html`, `app.js`, `karta_pp.js` |
-| Karta grada | `mapdata_lokalno.json`, `karta_grada.py`, `karta_postavke.json` u mapi podataka grada |
+| Karta grada | `karta_grada.py` (obuhvat, slojevi, katalog) i `karta_postavke.json` u mapi podataka grada; `mapdata_lokalno.json` i `karta\` su izlazi skripti, ne uređuju se ručno |
+| Pravila prikaza širenja mreže na karti | `renderMap` u `app/static/app.js` (opis: `docs/KARTA.md`, 1.1) |
 
 ## Redoslijed nakon svake izmjene definicije, jezgre ili revizije Mastera
+
+Jednom naredbom, na kopijama (kanonski Master se ne dira):
+
+```
+python skripte\izgradi.py --podaci <mapa podataka> --master <Master grada>       → šest kvačica
+aplikacija nad kopijom …/?paritet=1                                              → U REDU
+python prototip\build_artifact.py --podaci <mapa podataka>
+```
+
+`izgradi.py` redom radi ovo, što se može pokretati i pojedinačno:
 
 ```
 kopija Mastera u C:\pgh-rad\<grad>\prije i \poslije      (Master ne smije biti otvoren)
@@ -79,12 +95,22 @@ python skripte\build_engine.py  <poslije>\<Master>.xlsx --definicija <definicija
 python skripte\test_engine.py   <poslije>\<Master>.xlsx                         → U REDU
 python skripte\usporedi_listove.py <prije>\<Master>.xlsx <poslije>\<Master>.xlsx [--dopusti <list evidencije>]
 python skripte\dump_engine.py   <poslije>\<Master>.xlsx --podaci <mapa podataka>
-aplikacija …/?paritet=1                                                          → U REDU
-python prototip\build_artifact.py --podaci <mapa podataka>
 ```
 
 Upis u kanonski Master (gradnja s `--log "odobrio …"`) tek nakon odobrenja. Izmjena jezgre nije gotova dok ne prođu
 `test_engine.py` i paritet i na demo-primjeru (`demo/`), jer on ima drukčiju strukturu mjera od bilo kojeg grada.
+
+## Karta
+
+```
+python skripte\karta_osnovna.py <mapa podataka> --grad <karta_grada.py> --definicija <definicija>     → mapdata_lokalno.json
+python skripte\karta_pp\izgradi_kartu.py <radna mapa> <mapa podataka> --grad <karta_grada.py>         → karta\pp_*.json, podloge
+```
+
+Osnovna karta nastaje iz GIS slojeva grada (mreža, lokacije, trase, zone); slojevi su izlaz prostorne analize Plana —
+ako ih nema, reci to korisniku, ne crtaj okvirne zone ni trase. Toplina zona (`SUCELJE['zone']`) je planska veličina s
+izvorom, ne procjena. Lanac prostornih planova staje na georeferenciranju: to radiš s korisnikom, uz provjeru
+odstupanja (`docs/KARTA.md`, 2.2).
 
 ## Objava preslike
 

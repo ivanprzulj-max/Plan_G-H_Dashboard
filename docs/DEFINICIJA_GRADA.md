@@ -162,7 +162,7 @@ na Master — izračuna ih Excel.
 | `plin_godine` | ponuđene godine za fosilni vršni plin: `[(godina, 'tekst')]` |
 | `plin_naziv`, `rezerva_naziv` | nazivi u grafu redoslijeda i pločici snage |
 | `graf_cts`, `graf_dec` | redoslijed serija u grafovima (popis oznaka) |
-| `zone` | zone širenja na karti: `[{'id': naziv zone kao u karti, 'g': indikativna toplina GWh, 'uvjet': oznaka mjere ili None}]` |
+| `zone` | zone širenja na karti, **redom kojim se priključuju** kako raste isporuka: `[{'id': naziv zone kao u karti, 'g': indikativna toplina GWh, 'uvjet': oznaka mjere ili None}]`. Zona s `uvjet` dolazi na red tek kad je ta mjera angažirana. Ako polje nije zadano, uzimaju se zone iz karte koje nose toplinu (atribut sloja `toplina_gwh`). Pravila prikaza: `docs/KARTA.md`, 1.1 |
 | `plocice` | dodatne pločice pokazatelja: `[{'naziv', 'zbroj': [ključevi bloka], 'jedinica', 'opis': 'tekst s {ključ}'}]` |
 | `potpore_napomena`, `kontrola_naslov`, `karta_opis`, `izvori` | tekstovi |
 

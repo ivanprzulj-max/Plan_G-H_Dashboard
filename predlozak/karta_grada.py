@@ -12,8 +12,8 @@ Sloj koji nedostaje navodi se u NEDOSTAJE — ne ucrtava se okvirno.
 # ---------------------------------------------------------------- prostor karte dashboarda
 # Piksel karte: px = (E − X0) / RES, py = (Y1 − N) / RES; E, N u HTRS96/TM (EPSG:3765).
 # X0 = zapadni rub, Y1 = sjeverni rub obuhvata; RES = metara po pikselu (širina karte 1000 px → RES = širina obuhvata / 1000).
-# Isti obuhvat mora imati mapdata_lokalno.json ("obuhvat": [X0, Y0, X1, Y1]).
-PROSTOR = {'X0': 0.0, 'Y1': 0.0, 'RES': 10.0}        # POPUNI
+# W, H = širina i visina karte u pikselima (W je u pravilu 1000; H = visina obuhvata / RES).
+PROSTOR = {'X0': 0.0, 'Y1': 0.0, 'RES': 10.0, 'W': 1000, 'H': 1000}        # POPUNI prema obuhvatu grada
 
 # ---------------------------------------------------------------- planovi
 PLANOVI = {
@@ -32,6 +32,10 @@ LISTOVI = {
     # 'GUP_1': dict(plan='GUP', oznaka='1.', naziv='Korištenje i namjena površina', pdf='naziv_datoteke.pdf',
     #               georef='georef_GUP.json', pomak=(0.0, 0.0), okvir=(0.0, 0.0, 0.0, 0.0)),
 }
+# Mapa s PDF-ovima listova (izgradi_kartu.py ih traži i u podmapama, po nazivu iz LISTOVI[…]['pdf']) i CAD slojevi
+# rasterske podloge i pečata na listovima (njihove slike se ne obrađuju kao tematske; nazivi iz ploče „Slojevi” u PDF-u).
+PDF_MAPA = None        # npr. r'C:\…\<grad>\Prostorni_planovi'
+PDF_PODLOGA = []       # npr. ['NAZIV_SLOJA_PODLOGE', 'NAZIV_SLOJA_PECATA']
 # CAD slojevi koji se preskaču (pečati, podloge, pomoćni slojevi) — nazivi iz ispisa pdf_slojevi.py
 PRESKOCI = {'(bez sloja)', '0'}
 
@@ -74,6 +78,23 @@ MJERE_SLOJEVI = {
     # 'lokacije': r'C:\…\L1_lokacije_mjera.gpkg', 'trase': r'C:\…\L2_trase.gpkg', 'zone': r'C:\…\L3_zone.gpkg', 'zone_uvjetne': None,
 }
 
+# ---------------------------------------------------------------- osnovna karta (skripte/karta_osnovna.py)
+# Slojevi iz kojih nastaje mapdata_lokalno.json: mreža, lokacije, trase i zone (širenje centraliziranog sustava na karti).
+# 'lokacije', 'trase', 'zone', 'zone_uvjetne' uzimaju se iz MJERE_SLOJEVI ako ovdje nisu navedeni.
+OSNOVNA_KARTA = {
+    # 'mreza': {'datoteka': r'C:\…\toplinska_mreza.gpkg', 'iskljuci_iz_duljine': {'atribut': 'smjer_toka', 'vrijednost': 'povrat'}},
+    # 'ogranicenja': r'C:\…\ogranicenja.gpkg',                     # poligoni s atributom 'tip' (neobavezno)
+    # 'ceste': r'C:\…\ceste.gpkg',                                 # za orijentaciju (npr. izvod iz OpenStreetMapa, uz navođenje izvora)
+    # 'rijeke': {'datoteka': r'C:\…\rijeke.gpkg', 'naziv': 'name', 'sirine': {'Naziv rijeke': 7}},
+    # prikaz lokacija: ključ = (oznaka iz atributa 'mjera', redni broj lokacije s tom oznakom)
+    # 'prikaz_lokacija': {('C2 + S1', 0): dict(oznaka='C2+S1 · toplana'),                    # natpis na karti
+    #                     ('C1', 1): dict(oznaka='C1 (alt.)', vrsta='pomocna'),               # alternativna lokacija
+    #                     ('C3', 0): dict(udio=0.5), ('C3', 1): dict(udio=0.5),               # mjera na dvije lokacije
+    #                     ('C4', 0): dict(spoj_na_mrezu='C4')},                               # indikativni najkraći spoj na mrežu
+}
+# Zone širenja: toplina zone (GWh) i mjera-uvjet zadaju se u definiciji grada (SUCELJE['zone']) ili kao atributi sloja zona
+# (toplina_gwh, uvjet_mjera). Bez toga se zone crtaju, ali se ne „priključuju” s rastom isporuke.
+
 # ---------------------------------------------------------------- tekstovi i dopune
 OZNAKA = ''        # kratka oznaka podloga, npr. 'GUP i PPUG nakon … izmjena'
 NAPOMENA = ''      # rečenica o podrijetlu i točnosti slojeva (prikazuje se ispod tablice preklopa)
@@ -84,6 +105,9 @@ NEDOSTAJE = [      # što u podlogama nedostaje (prikazuje se u ploči slojeva)
 OKVIRI = [         # rubovi listova koje treba istaknuti (slojevi lista ondje prestaju)
     # dict(list='GUP_1', naziv='Rub lista GUP-a', opis='Slojevi GUP-a prikazani su samo do ruba lista.'),
 ]
+# Slojevi razine 'prilika' koji se ne uspoređuju s trasama općim pravilom (udio trase unutar 30 m), npr. jer imaju vlastitu
+# provjeru u funkciji dodatna_dosljednost: {(list, 'naziv CAD sloja'), …}
+DOSLJEDNOST_BEZ = set()
 
 
 # Neobavezno: slojevi koji traže poseban postupak (npr. jedan CAD sloj nosi dvije kategorije koje se razlikuju šrafurom).

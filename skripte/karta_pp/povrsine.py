@@ -11,7 +11,8 @@ obruba + šrafura, maska prozirnosti (slika), ili samo šrafura. Postupak za slo
   3. ako dokaza nema, a ispuna je traka obruba: sva lica zatvorena obrubom.
 Vrsta sloja ('p' površina, 'l' linija, 's' simbol, None preskoči) određuje se po nazivu.
 
-Upotreba: python povrsine.py <dir> <list> [<list> ...]  -> <dir>/pov_<list>.pkl
+Upotreba: python povrsine.py <dir> <list> [<list> ...] --grad <karta_grada.py>  -> <dir>/pov_<list>.pkl
+(sve listove odjednom i ostale korake lanca pokreće izgradi_kartu.py)
 """
 import os
 import pickle

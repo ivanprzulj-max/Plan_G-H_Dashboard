@@ -199,13 +199,32 @@ def slozi_kartu(lokalna, platno, slojevi, postavke=None):
                 x, y = cand[n]['geometry']['coordinates'][:2]
                 p.update(x=platno.tx(x), y=platno.ty(y), naziv=_prop(cand[n], 'naziv') or p.get('naziv'))
                 p['_xy'] = [x, y]
-        for pid, cand in po_id.items():     # lokacije kojih lokalno nema
-            for f in cand[n_po_id.get(pid, 0):]:
-                x, y = f['geometry']['coordinates'][:2]
-                pts.append({'id': pid, 'mjere': mjere_iz_oznake(pid), 'naziv': _prop(f, 'naziv') or pid, 'x': platno.tx(x), 'y': platno.ty(y),
-                            '_xy': [x, y]})
+        vec = {pid: n_po_id.get(pid, 0) for pid in po_id}      # lokacije kojih lokalno nema — redom kako su u sloju
+        rb = {}
+        for f in l1:
+            g = f.get('geometry') or {}
+            if g.get('type') != 'Point':
+                continue
+            pid = stare('lokacije', str(_prop(f, 'mjera') or '').strip())
+            rb[pid] = rb.get(pid, 0) + 1
+            if rb[pid] <= vec[pid]:
+                continue
+            x, y = g['coordinates'][:2]
+            pts.append({'id': pid, 'mjere': mjere_iz_oznake(pid), 'naziv': _prop(f, 'naziv') or pid, 'x': platno.tx(x), 'y': platno.ty(y),
+                        '_xy': [x, y]})
         m['pts'] = pts
         src['pts'] = 'GIS'
+    # prikaz lokacija (natpis, pomak, pomoćna lokacija, udio, spoj na mrežu): {(oznaka, redni broj) ili 'oznaka|redni broj': {...}}
+    prikaz = (P.get('lokacije') or {}).get('prikaz') or {}
+    if prikaz:
+        br = {}
+        for p in m.get('pts') or []:
+            n = br.get(p.get('id'), 0)
+            br[p.get('id')] = n + 1
+            dod = prikaz.get((p.get('id'), n)) or prikaz.get(f"{p.get('id')}|{n}")
+            if dod is None and n == 0:
+                dod = prikaz.get(p.get('id'))
+            p.update(dod or {})
     l2 = slojevi.get('trase')
     if l2:
         routes = {r['id']: r for r in m.get('routes') or []}
@@ -238,8 +257,18 @@ def slozi_kartu(lokalna, platno, slojevi, postavke=None):
                 if not g:
                     continue
                 ha = _prop(f, 'povrsina_ha')
-                zs.append({'id': str(_prop(f, 'zona') or _prop(f, 'naziv') or 'zona'), 'tip': _prop(f, 'tip') or '',
-                           'ha': round(float(ha) if ha else area_ha(g), 1), 'd': platno.geom_d(g, tol)})
+                z = {'id': str(_prop(f, 'zona') or _prop(f, 'naziv') or 'zona'), 'tip': _prop(f, 'tip') or '',
+                     'ha': round(float(ha) if ha else area_ha(g), 1), 'd': platno.geom_d(g, tol)}
+                # neobavezno: indikativna toplina zone (GWh) i mjera o kojoj priključenje ovisi — logika širenja mreže na karti
+                toplina, uvjet = _prop(f, 'toplina_gwh', 'g'), _prop(f, 'uvjet_mjera', 'uvjet')
+                try:
+                    if toplina is not None and float(toplina) == float(toplina):
+                        z['g'] = round(float(toplina), 3)
+                except (TypeError, ValueError):
+                    pass
+                if uvjet and str(uvjet).lower() not in ('nan', 'none'):
+                    z['uvjet'] = str(uvjet)
+                zs.append(z)
             if zs:
                 m[key] = zs
                 src[key] = 'GIS'

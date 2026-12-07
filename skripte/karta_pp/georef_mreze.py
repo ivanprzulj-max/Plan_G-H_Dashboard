@@ -11,7 +11,14 @@ mrežama poznatih koordinata u EPSG:3765 (npr. mjerena toplinska mreža, mreža 
 
 Upotreba:
   python georef_mreze.py <list.pkl> <mjerilo_nazivnika> <izlaz.json>
-         --par "<sloj1;sloj2>" <referenca.gpkg|gml> [--par ...]
+         --par "<sloj1;sloj2>" <referenca.gpkg|gml|geojson> [--par ...] [--slicnost] [--rot <stupnjevi>] [--init a,b,tE,c,d,tN]
+  --par       CAD slojevi lista (odvojeni s ;) i datoteka iste mreže poznatih koordinata (EPSG:3765); može ih biti više
+  --slicnost  sličnosna transformacija (mjerilo, zakret, pomak) umjesto afine — preporuka za konačnu transformaciju,
+              jer afina na rubovima lista može „razvući” plan
+  --rot       zakret stranice prema sjeveru u stupnjevima (npr. 90 za list položen bočno, /Rotate 270 u PDF-u)
+  --init      poznata približna transformacija (preskače početnu korelaciju)
+Izlazna datoteka nosi zajedničku transformaciju („zajednicka”) i reziduale po mreži („mreze”); nju navodi
+karta_grada.py (LISTOVI[…]['georef'] i PLANOVI[…]['georef']). Točke kao referenca: sloj_u_referencu.py.
 """
 import json
 import pickle

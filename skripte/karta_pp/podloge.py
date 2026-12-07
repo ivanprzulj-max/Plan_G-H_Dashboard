@@ -83,6 +83,11 @@ def iz_slike(radni, out_dir, p):
     """Jedna rasterska slika podloge na listu → siva slika s prozirnošću (tamno = sadržaj)."""
     lst, slika, korak = p['list'], p.get('slika', 'Xop2'), float(p.get('korak_px', 1 / 3))
     base = os.path.join(radni, f'{lst}_{slika}')
+    nema = [e for e in ('_idx.npy', '_pal.npy', '_smask.npy') if not os.path.exists(base + e)]
+    if nema:
+        raise SystemExit(f'PODLOGE „{p["id"]}”: u radnoj mapi nema datoteke {lst}_{slika}{nema[0]}. Ili slika „{slika}” na listu {lst} nije '
+                         f'indeksirana slika s maskom (provjerite „slika” u modulu grada), ili je radna mapa nepotpuna — tada ponovite '
+                         f'izvlačenje slojeva: izgradi_kartu.py … --od slojevi --listovi {lst}')
     idx = np.load(base + '_idx.npy')
     pal = np.load(base + '_pal.npy')
     sm = np.load(base + '_smask.npy')
@@ -121,9 +126,14 @@ def iz_mozaika(radni, out_dir, p):
     PX, PY, pol = platno(E.min(), N.min(), E.max(), N.max(), korak)
     x, y = f(X0 + PX * RES, Y1 - PY * RES)
     out = np.full(PX.shape + (3,), 255, np.float32)
+    spremljene = (D.get('meta') or {}).get('slike_spremljene') or {}
+    upotrijebljeno = 0
     for s in ploce:
         base = os.path.join(radni, f'{lst}_{s["ime"]}')
         if not os.path.exists(base + '_idx.npy'):
+            if spremljene.get(s['ime'], {}).get('vrsta') == 'indexed':   # izvlačenje ju je spremilo, a u mapi je nema
+                raise SystemExit(f'PODLOGE „{p["id"]}”: u radnoj mapi nema datoteke {lst}_{s["ime"]}_idx.npy koja pripada uz {lst}.pkl — radna mapa '
+                                 f'je nepotpuna. Ponovite izvlačenje slojeva: izgradi_kartu.py … --od slojevi --listovi {lst}')
             continue
         idx = np.load(base + '_idx.npy')
         pal = np.load(base + '_pal.npy').astype(np.float32)
@@ -139,6 +149,10 @@ def iz_mozaika(radni, out_dir, p):
         h2, w2 = H // k, W // k
         sm_img = img[:h2 * k, :w2 * k].reshape(h2, k, w2, k, 3).mean(axis=(1, 3))
         out[sel] = bilinearno(sm_img, r[sel] / k, c[sel] / k)
+        upotrijebljeno += 1
+    if not upotrijebljeno:
+        raise SystemExit(f'PODLOGE „{p["id"]}”: na listu {lst} nema nijedne indeksirane ploče veće od 1 Mpx'
+                         + (f' u sloju „{p["sloj"]}”' if p.get('sloj') else '') + ' unutar okvira karte — provjerite „list” i „sloj” u modulu grada.')
     # izvan okvira karte bijelo
     Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), 'RGB').save(os.path.join(out_dir, 'karta', p['izlaz']), quality=int(p.get('kvaliteta', 72)),
                                                                         optimize=True, progressive=True)

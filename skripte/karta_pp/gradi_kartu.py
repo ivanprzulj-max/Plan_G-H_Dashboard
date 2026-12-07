@@ -135,7 +135,7 @@ def main():
             if razina:
                 ogr_g = gp if vr == 'p' else unija([gp, shapely.buffer(gl, 2.0) if gl is not None else None])
                 if ogr_g is not None and not ogr_g.is_empty:
-                    ogr_slojevi.append(dict(id=sid, list=lst, plan=plan, naziv=naziv, razina=razina, obrazlozenje=obr,
+                    ogr_slojevi.append(dict(id=sid, list=lst, cad=kl[1], plan=plan, naziv=naziv, razina=razina, obrazlozenje=obr,
                                             vrsta=vr, g=samo_poligoni(ogr_g) if vr == 'p' else ogr_g))
             atr = dict(plan=plan, list=L['oznaka'], cad=kl[1], naziv=naziv, skupina=skupina, vrsta=vr,
                        razina=razina or '', obrazlozenje=obr or '', izvor=L.get('pdf', ''))
@@ -156,6 +156,7 @@ def main():
         razine[rz] = unija([g if g.geom_type in ('Polygon', 'MultiPolygon') else shapely.buffer(g, 3.0) for g in gg])
     # ---------- preklop s mjerama
     mjere = ucitaj_mjere()
+    bez_dosljednosti = set(getattr(G, 'DOSLJEDNOST_BEZ', ()))     # slojevi „prilika” s vlastitom provjerom u modulu grada
     sukobi, dosljednost = [], []
     for m in mjere:
         g = m['g']
@@ -193,9 +194,9 @@ def main():
                 sukobi.append(dict(mjera=m['mjera'], objekt=m['naziv'], tip='lokacija', sloj=o['id'], sloj_naziv=o['naziv'], list=o['list'],
                                    razina=o['razina'], kolicina=round(dist), jed='m od ruba' if dist > 0 else 'unutar',
                                    napomena=o['obrazlozenje'], xy=[round((g.x - X0) / RES, 1), round((Y1 - g.y) / RES, 1)]))
-        if m['tip'] == 'trasa':      # dosljednost: koliki dio trase prati koridor koji plan već predviđa (razina „prilika”, linijski slojevi)
+        if m['tip'] == 'trasa':      # dosljednost: koliki dio trase prati koridor ili prostor koji plan već predviđa (razina „prilika”)
             for o in ogr_slojevi:
-                if o['razina'] != 'prilika' or o['vrsta'] == 'p':
+                if o['razina'] != 'prilika' or (o['list'], o['cad']) in bez_dosljednosti:
                     continue
                 koridor = shapely.buffer(o['g'], 30.0)
                 udio = shapely.intersection(g, koridor).length / m['mjera_iznos']
