@@ -76,6 +76,7 @@ Upis motora u kanonski Master i objava preslike rade se tek nakon izričitog odo
 | `skripte/` | priprema grada, gradnja i provjere motora, izvoz parametara, osnovna karta, lanac karte prostornih planova |
 | `app/` | lokalna aplikacija (poslužitelj, Excel most, sučelje) |
 | `prototip/build_artifact.py` | gradnja objavljive preslike |
+| `LICENCE` | licencija EUPL-1.2 (službeni engleski tekst) |
 
 ## Što je provjereno, a što nije
 
@@ -111,4 +112,23 @@ Poboljšanja jezgre (nova uloga mjere, ispravak pravila, sučelje) šaljite kao 
 vlasnikom repozitorija. Izmjena pravila izračuna uvijek ide u sve tri implementacije (`build_engine.py`,
 `test_engine.py`, `app.js`) i mora proći provjere iz `docs/KAKO_RADI.md`, dio 6.
 
-Chart.js 4.4.1 u `app/static/vendor/` je pod licencom MIT (vidi `IZVOR.txt`).
+## Licenca
+
+```
+Copyright © 2026 REGEA — Regionalna energetsko-klimatska agencija Sjeverozapadne Hrvatske
+Licensed under the EUPL
+```
+
+Kod, obrasci i dokumentacija u ovom repozitoriju dostupni su pod **Javnom licencijom Europske unije, v. 1.2
+(European Union Public Licence, EUPL-1.2)**. Puni tekst na engleskom je u datoteci [`LICENCE`](LICENCE); tekst iste
+vrijednosti na hrvatskom i ostalim službenim jezicima Europske unije objavljen je u prilogu Provedbene odluke Komisije
+(EU) 2017/863: <https://eur-lex.europa.eu/legal-content/HR/TXT/?uri=CELEX:32017D0863>.
+
+Ukratko: alat smijete koristiti, mijenjati i dijeliti. Tko dijeli izvornu ili izmijenjenu inačicu, dijeli je pod
+istom licencijom (ili licencijom koju EUPL navodi kao kompatibilnu), uz izvorni kod, i zadržava obavijesti o
+autorskom pravu i licenciji. Alat se daje „kakav jest”, bez jamstava. Mjerodavan je tekst licencije, ne ovaj sažetak.
+
+Licencija se odnosi na sadržaj ovog repozitorija. Podaci gradova (Master tablice, parametri, karte, preslike) nisu u
+repozitoriju.
+
+Chart.js 4.4.1 u `app/static/vendor/` djelo je trećih osoba pod licencom MIT (vidi `IZVOR.txt`).
